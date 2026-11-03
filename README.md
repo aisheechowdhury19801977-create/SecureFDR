@@ -1,14 +1,14 @@
 # SecureFDR
 
-## Security Deposit & FDR Management Portal — SIH26265
+## Independent Security Deposit & FDR Management Portal
 
 SecureFDR is a software-first portal for managing the complete lifecycle of security deposits and Fixed Deposit Receipts (FDRs) associated with approval and compliance workflows. It is designed for institutions and authorized reviewing officers.
 
-> **Prototype status:** SIH-ready demonstration build. Production deployment requires authorized financial/bank integrations, hardened infrastructure, and formal security/compliance approval.
+> **Project status:** Independent personal project and prototype demonstration build. Production deployment requires authorized financial/bank integrations, hardened infrastructure, and formal security/compliance approval.
 
-## Problem statement alignment
+## Project purpose
 
-SecureFDR is aligned to the AICTE SIH problem statement for streamlining security deposit/FDR administration. The implementation covers the major lifecycle requirements without claiming unsupported bank-side verification.
+SecureFDR is an independent personal software project exploring how security-deposit and Fixed Deposit Receipt (FDR) administration can be made more organized, traceable and secure. It is inspired by real institutional compliance workflows, including those used in technical-education regulation. It is not an official AICTE product or government system.
 
 ## Core workflow
 
@@ -124,7 +124,7 @@ SecureFDR/
 └── package.json
 ```
 
-## SIH demonstration checklist
+## Prototype demonstration checklist
 
 Use these records to demonstrate the complete lifecycle:
 
@@ -158,4 +158,4 @@ Use these records to demonstrate the complete lifecycle:
 
 ## Scope statement
 
-SecureFDR is a prototype demonstrating the proposed administrative workflow and measurable digitization benefits. It should not be represented as an official AICTE system, an independently bank-verified service, or a production government platform until the required authorization, integration, security and operational controls are completed.
+SecureFDR is an independent personal project and prototype demonstrating administrative workflows and potential digitization benefits. It is not an official AICTE system, an independently bank-verified service, or a production government platform. Real bank verification and production use require appropriate authorization, integrations, security controls and operational approvals.
