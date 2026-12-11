@@ -5,6 +5,7 @@ const cors = require("cors");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { Pool } = require("pg");
+const { registerAgentRoutes } = require("./agent-orchestrator");
 
 const app = express();
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
@@ -215,5 +216,6 @@ app.get("/api/audit", authenticate, requireRole("OFFICER","ADMIN"), async (_req,
   try{const result=await pool.query(`SELECT a.id,a.action,a.entity_type,a.entity_id,a.details,a.created_at,u.name AS actor_name,u.email AS actor_email,u.role AS actor_role FROM audit_logs a LEFT JOIN users u ON u.id=a.user_id ORDER BY a.created_at DESC LIMIT 100`);res.json({logs:result.rows});}catch(error){console.error('Audit database error:',error);res.status(500).json({error:'Unable to load audit trail'});}
 });
 
+registerAgentRoutes(app, { pool, authenticate, requireRole });
 app.get(/.*/, (_req,res)=>res.sendFile(path.join(__dirname,"../public/index.html")));
 const port=Number(process.env.PORT||3000);app.listen(port,()=>console.log(`SecureFDR API listening on ${port}`));
