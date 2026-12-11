@@ -90,3 +90,10 @@ CREATE INDEX IF NOT EXISTS lifecycle_fdr_idx ON lifecycle_requests(fdr_id);
 CREATE INDEX IF NOT EXISTS lifecycle_status_idx ON lifecycle_requests(status);
 CREATE INDEX IF NOT EXISTS discrepancy_fdr_idx ON discrepancy_cases(fdr_id);
 CREATE INDEX IF NOT EXISTS discrepancy_status_idx ON discrepancy_cases(status);
+
+-- Agent run trace and mandatory officer recommendation decision.
+CREATE TABLE IF NOT EXISTS agent_runs (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), fdr_id UUID NOT NULL REFERENCES fdr_records(id) ON DELETE CASCADE, started_by UUID NOT NULL REFERENCES users(id), status TEXT NOT NULL CHECK(status IN ('COMPLETED','FAILED')), recommendation TEXT NOT NULL, approval_status TEXT CHECK(approval_status IN ('APPROVE_RECOMMENDATION','REJECT_RECOMMENDATION')), report JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS agent_run_steps (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), run_id UUID NOT NULL REFERENCES agent_runs(id) ON DELETE CASCADE, step_order INTEGER NOT NULL, agent_name TEXT NOT NULL, status TEXT NOT NULL, summary TEXT NOT NULL, details JSONB NOT NULL DEFAULT '{}'::jsonb, attempts INTEGER NOT NULL DEFAULT 1 CHECK(attempts>=1), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), UNIQUE(run_id,step_order));
+CREATE TABLE IF NOT EXISTS agent_approvals (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), run_id UUID NOT NULL REFERENCES agent_runs(id) ON DELETE CASCADE, approved_by UUID NOT NULL REFERENCES users(id), decision TEXT NOT NULL CHECK(decision IN ('APPROVE_RECOMMENDATION','REJECT_RECOMMENDATION')), note TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), UNIQUE(run_id));
+CREATE INDEX IF NOT EXISTS agent_runs_fdr_idx ON agent_runs(fdr_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS agent_steps_run_idx ON agent_run_steps(run_id,step_order);
