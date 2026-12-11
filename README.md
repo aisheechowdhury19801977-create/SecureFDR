@@ -159,3 +159,8 @@ Use these records to demonstrate the complete lifecycle:
 ## Scope statement
 
 SecureFDR is an independent personal project and prototype demonstrating administrative workflows and potential digitization benefits. It is not an official AICTE system, an independently bank-verified service, or a production government platform. Real bank verification and production use require appropriate authorization, integrations, security controls and operational approvals.
+
+
+## Code Relay 5.0 multi-agent workflow
+
+This branch adds five deterministic agents for FDR context/memory, document metadata, duplicate/date verification, compliance thresholds and lifecycle reporting. Existing portal functionality is preserved. Transient database failures are retried once. Officer/Admin approval records a decision on the recommendation only; no financial, lifecycle, FDR-status or bank-verification action is automated.
